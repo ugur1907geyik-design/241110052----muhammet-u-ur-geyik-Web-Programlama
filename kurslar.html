@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurslar - Online Kurs Platformu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav id="m-ust-menu" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; box-sizing: border-box; background-color: #800080;">
+        <div>
+            <a href="anasayfa.html" style="text-decoration: none; display: flex; align-items: center;">
+                <img src="logo.png" alt="BilgiKurs Logo" style="height: 70px; border-radius: 5px; background: white; padding: 5px;"> 
+            </a>
+        </div>
+
+        <ul style="display: flex; list-style: none; margin: 0; padding: 0; align-items: center;">
+            <li style="margin: 0 15px;"><a href="anasayfa.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-home"></i> Anasayfa</a></li>
+            <li style="margin: 0 15px;"><a href="kurslar.html" style="color: #ffd700; text-decoration: none; font-weight: bold; border-bottom: 2px solid #ffd700;"><i class="fas fa-book-open"></i> Kurslar</a></li>
+            <li style="margin: 0 15px;"><a href="kayıt.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user"></i> Giriş / Kayıt</a></li>
+            <li style="margin: 0 15px;"><a href="sepet.html" class="m-sepet-link" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-shopping-cart"></i> Sepetim</a></li>
+            <li id="admin-menusu" style="margin: 0 15px; display: none;"><a href="admin.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user-shield"></i> Yönetim Paneli</a></li>
+        </ul>
+    </nav>
+
+    <div id="m-mini-sepet">
+        <i class="fas fa-shopping-cart"></i> Sepet: <span id="m-sepet-sayi">0</span> Kurs | Toplam: <span id="m-sepet-tutar">0</span> TL
+    </div>
+
+    <h2 id="m-kurs-baslik"><i class="fas fa-graduation-cap"></i> Mevcut Kurslarımız</h2>
+    
+    <div id="m-kurs-grid">
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=500&q=80" alt="Matematik">
+            <div class="m-kart-govde">
+                <h3>Sayısal Mantık & Matematik</h3>
+                <p>Analitik düşünme ve problem çözme yeteneklerinizi zirveye taşıyın.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">300 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Matematik', 300)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=80" alt="Web Programlama">
+            <div class="m-kart-govde">
+                <h3>Modern Web Programlama</h3>
+                <p>HTML5, CSS3 ve modern JavaScript (ES6+) mimarisine giriş yapın.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">600 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Web Programlama', 600)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=500&q=80" alt="Veri Tabanı">
+            <div class="m-kart-govde">
+                <h3>Veritabanı Mimarileri</h3>
+                <p>MySQL ve MongoDB ile esnek, yüksek kapasiteli veri yapıları kurun.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">400 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Veri Tabanı', 400)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80" alt="Programlama Temelleri">
+            <div class="m-kart-govde">
+                <h3>Programlama Temelleri (Java)</h3>
+                <p>Nesne yönelimli Java ile sağlam bir algoritma temeli atın.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">1000 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Programlama Temelleri', 1000)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1527474305487-b87b222841cc?auto=format&fit=crop&w=500&q=80" alt="Yapay Zeka">
+            <div class="m-kart-govde">
+                <h3>Yapay Zeka ve Veri Bilimi</h3>
+                <p>Python kullanarak makine öğrenmesi modelleri geliştirin.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">1500 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Yapay Zeka', 1500)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80" alt="Oyun Geliştirme">
+            <div class="m-kart-govde">
+                <h3>Unreal Engine 5 Oyun Geliştirme</h3>
+                <p>Devasa galaksi temalı açık dünya projeleri tasarlayın.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">1200 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Oyun Geliştirme', 1200)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&w=500&q=80" alt="İleri Seviye Backend">
+            <div class="m-kart-govde">
+                <h3>Full-Stack: İleri Seviye Backend</h3>
+                <p>Node.js ve PHP ile yüksek trafikli sunucular geliştirin.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">900 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('İleri Seviye Backend', 900)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=500&q=80" alt="Sistem Optimizasyonu">
+            <div class="m-kart-govde">
+                <h3>İleri Sistem Optimizasyonu</h3>
+                <p>FPS artırma ve RAM darboğazlarını çözerek maksimum performansa ulaşın.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">500 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Sistem Optimizasyonu', 500)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=500&q=80" alt="Masaüstü PC Programlama">
+            <div class="m-kart-govde">
+                <h3>Masaüstü PC Programlama</h3>
+                <p>C# ve .NET ile profesyonel masaüstü uygulamaları geliştirin.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">800 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Masaüstü PC Programlama', 800)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=500&q=80" alt="C++ Sistem Programlama">
+            <div class="m-kart-govde">
+                <h3>C++ Sistem Programlama</h3>
+                <p>Donanım kaynaklarını optimize eden yüksek performanslı yazılımlar.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">1100 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('C++ Sistem Programlama', 1100)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-detayli-kart">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=80" alt="Global Freelance">
+            <div class="m-kart-govde">
+                <h3>Global Freelance Yazılımcılık</h3>
+                <p>Upwork üzerinden kodlama ve teknik çeviriyle döviz kazanın.</p>
+                <div class="m-kart-alt">
+                    <span class="m-fiyat">750 TL</span>
+                    <button class="m-sepet-btn" onclick="sepeteEkle('Global Freelance Yazılımcılık', 750)"><i class="fas fa-cart-plus"></i> Ekle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sepeteEkle(isim, fiyat) {
+            let sepet = JSON.parse(localStorage.getItem('sepetim')) || [];
+            sepet.push({ isim: isim, fiyat: fiyat });
+            localStorage.setItem('sepetim', JSON.stringify(sepet));
+            alert(isim + " sepete eklendi!");
+            sepetiGuncelle();
+        }
+
+        function sepetiGuncelle() {
+            let sepet = JSON.parse(localStorage.getItem('sepetim')) || [];
+            document.getElementById("m-sepet-sayi").innerText = sepet.length;
+            let toplam = sepet.reduce((sum, item) => sum + item.fiyat, 0);
+            document.getElementById("m-sepet-tutar").innerText = toplam;
+            
+            // Üst menüdeki sepet sayacını da anında güncelle
+            let sepetLink = document.querySelector('.m-sepet-link');
+            if(sepetLink) {
+                sepetLink.innerHTML = `<i class="fas fa-shopping-cart"></i> Sepetim (${sepet.length})`;
+            }
+        }
+
+        // GİRİŞ YAPAN KİŞİ ADMİNSE MENÜYÜ GÖSTER
+        function adminLinkiniGoster() {
+            if(localStorage.getItem("kullaniciRolu") === "admin") {
+                document.getElementById("admin-menusu").style.display = "block";
+            }
+        }
+
+        sepetiGuncelle();
+        adminLinkiniGoster();
+    </script>
+</body>
+</html>

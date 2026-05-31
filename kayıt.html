@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Giriş / Kayıt - Online Kurs Platformu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        #f-kayit-formu { display: none; }
+        .m-container { display: flex; justify-content: center; gap: 30px; align-items: flex-start; padding: 20px; max-width: 1200px; margin: auto; }
+        .m-yan-panel { width: 250px; text-align: center; }
+        .m-form-panel { width: 400px; }
+        .m-img-kutu { width: 100%; height: 200px; background: #eee; border-radius: 10px; margin-bottom: 15px; overflow: hidden; border: 2px solid #800080; }
+        .m-ek-bilgi, .m-yorum-bolumu, .m-sss-bolumu { background: #fff; padding: 20px; border-radius: 10px; border: 1px solid #e0d0ec; margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <nav id="m-ust-menu" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; box-sizing: border-box; background-color: #800080;">
+        
+        <div>
+            <a href="anasayfa.html" style="text-decoration: none; display: flex; align-items: center;">
+                <img src="logo.png" alt="BilgiKurs Logo" style="height: 70px; border-radius: 5px; background: white; padding: 5px;"> 
+            </a>
+        </div>
+
+        <ul style="display: flex; list-style: none; margin: 0; padding: 0; align-items: center;">
+            <li style="margin: 0 15px;"><a href="anasayfa.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-home"></i> Anasayfa</a></li>
+            <li style="margin: 0 15px;"><a href="kurslar.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-book-open"></i> Kurslar</a></li>
+            <li style="margin: 0 15px;"><a href="kayıt.html" style="color: #ffd700; text-decoration: none; font-weight: bold; border-bottom: 2px solid #ffd700;"><i class="fas fa-user"></i> Giriş / Kayıt</a></li>
+            <li style="margin: 0 15px;"><a href="sepet.html" class="m-sepet-link" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-shopping-cart"></i> Sepetim</a></li>
+            <li id="admin-menusu" style="margin: 0 15px; display: none;"><a href="admin.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user-shield"></i> Yönetim Paneli</a></li>
+        </ul>
+    </nav>
+
+    <div style="text-align:center; margin-top: 30px;"><h2 style="color: #800080;">Kullanıcı Paneli</h2></div>
+
+    <div class="m-container">
+        <div class="m-yan-panel">
+            <div class="m-img-kutu"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400" style="width:100%; height:100%; object-fit:cover;"></div>
+            <p><i class="fas fa-laptop-code fa-3x" style="color:#800080;"></i><br><b>%100 Uygulamalı</b></p>
+        </div>
+
+        <div class="m-form-panel">
+            <form id="f-giris-formu">
+                <h3 style="text-align:center; color:#800080;">Giriş Yap</h3>
+                <input type="email" placeholder="E-posta" style="width:100%; padding:10px; margin-bottom:10px;" required>
+                <input type="password" placeholder="Şifre" style="width:100%; padding:10px;" required>
+                <button type="submit" style="width:100%; margin-top:10px; padding:10px; background:#800080; color:white; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">Giriş Yap</button>
+                <p id="toggle-kayit" style="text-align:center; cursor:pointer; color:#800080; text-decoration:underline; margin-top:15px;">Hesabınız yok mu? Kayıt Ol</p>
+            </form>
+
+            <form id="f-kayit-formu">
+                <h3 style="text-align:center; color:#800080;">Kayıt Ol</h3>
+                <input type="text" placeholder="Ad Soyad" id="yeniAd" style="width:100%; padding:10px; margin-bottom:10px;" required>
+                <input type="email" placeholder="E-posta" id="yeniMail" style="width:100%; padding:10px; margin-bottom:10px;" required>
+                <input type="password" placeholder="Şifre" style="width:100%; padding:10px;" required>
+                <button type="submit" style="width:100%; margin-top:10px; padding:10px; background:#800080; color:white; border:none; border-radius:5px; font-weight:bold; cursor:pointer;">Kayıt Ol</button>
+                <p id="toggle-giris" style="text-align:center; cursor:pointer; color:#800080; text-decoration:underline; margin-top:15px;">Zaten hesabınız var mı? Giriş Yap</p>
+            </form>
+        </div>
+
+        <div class="m-yan-panel">
+            <div class="m-img-kutu"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400" style="width:100%; height:100%; object-fit:cover;"></div>
+            <p><i class="fas fa-certificate fa-3x" style="color:#800080;"></i><br><b>Sertifikalı Eğitim</b></p>
+        </div>
+    </div>
+
+    <script>
+        const btnKaydaGec = document.getElementById("toggle-kayit");
+        const btnGiriseGec = document.getElementById("toggle-giris");
+        const formKayit = document.getElementById("f-kayit-formu");
+        const formGiris = document.getElementById("f-giris-formu");
+
+        btnKaydaGec.addEventListener("click", () => { formGiris.style.display = "none"; formKayit.style.display = "block"; });
+        btnGiriseGec.addEventListener("click", () => { formKayit.style.display = "none"; formGiris.style.display = "block"; });
+
+        // GİRİŞ MANTIĞI
+        formGiris.addEventListener("submit", (e) => { 
+            e.preventDefault(); 
+            let girilenMail = formGiris.querySelector('input[type="email"]').value;
+            let girilenSifre = formGiris.querySelector('input[type="password"]').value;
+            let adminMail = "admin@bilgikurs.com";
+            let adminSifre = "123456";
+
+            if(girilenMail === adminMail && girilenSifre === adminSifre) {
+                localStorage.setItem("kullaniciRolu", "admin");
+                alert("Hoş geldin Yönetici! Admin Paneline yönlendiriliyorsun.");
+                window.location.href = "admin.html";
+            } else {
+                localStorage.setItem("kullaniciRolu", "uye");
+                alert("Giriş başarılı! Anasayfaya yönlendiriliyorsunuz.");
+                window.location.href = "anasayfa.html";
+            }
+        });
+
+        // YENİ ÜYE KAYIT MANTIĞI (ADMIN PANELİNE BİLGİ GÖNDERME)
+        formKayit.addEventListener("submit", (e) => { 
+            e.preventDefault(); 
+            
+            // Kullanıcının yazdığı isim ve maili al
+            let ad = document.getElementById("yeniAd").value;
+            let mail = document.getElementById("yeniMail").value;
+            
+            // Bugünün tarihini al (Örn: 31 Mayıs 2026)
+            let tarih = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+            
+            // Hafızadaki eski üyeleri getir
+            let uyeler = JSON.parse(localStorage.getItem('uyeler')) || [];
+            
+            // Yeni üyeyi diziye ekle ve hafızaya tekrar yaz
+            uyeler.push({ ad: ad, mail: mail, kayitTarihi: tarih });
+            localStorage.setItem('uyeler', JSON.stringify(uyeler));
+
+            alert("Kayıt oluşturuldu! Aramıza hoş geldin " + ad + "."); 
+            window.location.href = "anasayfa.html"; 
+        });
+
+        function menuSepetGuncelle() {
+            let sepet = JSON.parse(localStorage.getItem('sepetim')) || [];
+            let sepetLink = document.querySelector('.m-sepet-link');
+            if(sepetLink) sepetLink.innerHTML = `<i class="fas fa-shopping-cart"></i> Sepetim (${sepet.length})`;
+        }
+        
+        function adminLinkiniGoster() {
+            if(localStorage.getItem("kullaniciRolu") === "admin") {
+                document.getElementById("admin-menusu").style.display = "block";
+            }
+        }
+        
+        menuSepetGuncelle();
+        adminLinkiniGoster();
+    </script>
+</body>
+</html>

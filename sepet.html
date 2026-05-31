@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim - Online Kurs Platformu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        #m-sepet-container { width: 70%; margin: 40px auto; }
+        .m-sepet-item { 
+            background: white; border: 1px solid #e0d0ec; padding: 20px; 
+            margin-bottom: 15px; border-radius: 10px; display: flex; 
+            justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .m-iptal-btn { background: #dc3545; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: bold;}
+        .m-iptal-btn:hover { background: #c82333; }
+        .m-odeme-alani { text-align: right; margin-top: 30px; padding: 20px; background: #f0e6f7; border-radius: 10px; border: 1px solid #800080; }
+        .m-odeme-btn { background:#28a745; color: white; padding:12px 25px; margin-top:15px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .m-odeme-btn:hover { background:#218838; }
+        .m-devam-btn { background:#6c757d; color: white; padding:12px 25px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .m-devam-btn:hover { background:#5a6268; }
+    </style>
+</head>
+<body>
+
+    <nav id="m-ust-menu" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; box-sizing: border-box; background-color: #800080;">
+        <div>
+            <a href="anasayfa.html" style="text-decoration: none; display: flex; align-items: center;">
+                <img src="logo.png" alt="BilgiKurs Logo" style="height: 70px; border-radius: 5px; background: white; padding: 5px;"> 
+            </a>
+        </div>
+
+        <ul style="display: flex; list-style: none; margin: 0; padding: 0; align-items: center;">
+            <li style="margin: 0 15px;"><a href="anasayfa.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-home"></i> Anasayfa</a></li>
+            <li style="margin: 0 15px;"><a href="kurslar.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-book-open"></i> Kurslar</a></li>
+            <li style="margin: 0 15px;"><a href="kayıt.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user"></i> Giriş / Kayıt</a></li>
+            <li style="margin: 0 15px;"><a href="sepet.html" class="m-sepet-link" style="color: #ffd700; text-decoration: none; font-weight: bold; border-bottom: 2px solid #ffd700;"><i class="fas fa-shopping-cart"></i> Sepetim</a></li>
+            <li id="admin-menusu" style="margin: 0 15px; display: none;"><a href="admin.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user-shield"></i> Yönetim Paneli</a></li>
+        </ul>
+    </nav>
+
+    <div id="m-sepet-container">
+        <h2 style="color: #800080;"><i class="fas fa-shopping-basket"></i> Sepetim</h2>
+        <div id="sepet-liste"></div>
+
+        <div class="m-odeme-alani">
+            <h3 style="margin:0; color: #800080;">Toplam Tutar: <span id="toplam-tutar">0</span> TL</h3>
+            <button class="m-odeme-btn" onclick="odemeYap()">Şimdi Öde</button>
+            <button class="m-devam-btn" onclick="window.location.href='kurslar.html'">Alışverişe Devam Et</button>
+        </div>
+    </div>
+
+    <script>
+        function listele() {
+            let sepet = JSON.parse(localStorage.getItem('sepetim')) || [];
+            let liste = document.getElementById("sepet-liste");
+            liste.innerHTML = sepet.length === 0 ? "<p style='text-align:center; padding: 20px; background: #fff; border-radius: 10px; border: 1px solid #e0d0ec;'>Sepetiniz şu an boş. Hemen yeni kurslar keşfedin!</p>" : "";
+            let toplam = 0;
+
+            sepet.forEach((item, index) => {
+                toplam += item.fiyat;
+                liste.innerHTML += `
+                    <div class="m-sepet-item">
+                        <span style="font-size: 1.1rem; color: #333;"><strong><i class="fas fa-book" style="color:#800080; margin-right: 10px;"></i> ${item.isim}</strong></span>
+                        <span style="font-weight: bold; font-size: 1.1rem; color: #800080;">${item.fiyat} TL 
+                        <button class="m-iptal-btn" style="margin-left: 20px;" onclick="iptalEt(${index})"><i class="fas fa-trash"></i> İptal</button>
+                        </span>
+                    </div>`;
+            });
+            document.getElementById("toplam-tutar").innerText = toplam;
+            
+            let sepetLink = document.querySelector('.m-sepet-link');
+            if(sepetLink) {
+                sepetLink.innerHTML = `<i class="fas fa-shopping-cart"></i> Sepetim (${sepet.length})`;
+            }
+        }
+
+        function iptalEt(index) {
+            let sepet = JSON.parse(localStorage.getItem('sepetim'));
+            sepet.splice(index, 1);
+            localStorage.setItem('sepetim', JSON.stringify(sepet));
+            listele(); 
+        }
+
+        function odemeYap() {
+            let sepet = JSON.parse(localStorage.getItem('sepetim')) || [];
+            if(sepet.length === 0) return alert("Ödeme yapabilmek için önce sepete kurs eklemelisiniz!");
+            alert("Harika! Ödemeniz başarıyla alındı ve kurslar profilinize tanımlandı.");
+            localStorage.removeItem('sepetim');
+            window.location.href = 'anasayfa.html';
+        }
+
+        // GİRİŞ YAPAN KİŞİ ADMİNSE MENÜYÜ GÖSTER
+        function adminLinkiniGoster() {
+            if(localStorage.getItem("kullaniciRolu") === "admin") {
+                document.getElementById("admin-menusu").style.display = "block";
+            }
+        }
+
+        listele();
+        adminLinkiniGoster();
+    </script>
+</body>
+</html>

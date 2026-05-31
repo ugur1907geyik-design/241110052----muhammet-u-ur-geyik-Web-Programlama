@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Yönetim Paneli - Online Kurs Platformu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .m-admin-kapsayici { width: 95%; max-width: 1200px; margin: 40px auto; display: flex; gap: 30px; flex-wrap: wrap; text-align: left; }
+    .m-admin-sol-menu { flex: 1; min-width: 250px; background: white; padding: 20px; border-radius: 10px; border: 1px solid #e0d0ec; box-shadow: 0 4px 15px rgba(0,0,0,0.08); height: fit-content; }
+    .m-admin-sol-menu h3 { color: #800080; border-bottom: 2px solid #ffd700; padding-bottom: 10px; margin-top: 0;}
+    .m-admin-sol-menu ul { list-style: none; padding: 0; }
+    .m-admin-sol-menu li { margin: 15px 0; }
+    .m-admin-sol-menu a { text-decoration: none; color: #333; font-weight: bold; display: block; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+    .m-admin-sol-menu a.aktif { background: #800080; color: white; }
+    .m-admin-icerik { flex: 3; background: white; padding: 30px; border-radius: 10px; border: 1px solid #e0d0ec; }
+    .m-sekme-icerik { display: none; }
+    .m-sekme-icerik.aktif { display: block; }
+    .m-admin-tablo { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    .m-admin-tablo th, .m-admin-tablo td { padding: 12px; border-bottom: 1px solid #e0d0ec; }
+    .m-admin-tablo th { background: #800080; color: white; text-align: left; }
+    .m-btn-sil { background: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .m-btn-cevap { background: #28a745; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .m-btn-pasif { background: #6c757d !important; cursor: not-allowed !important; }
+  </style>
+</head>
+<body>
+
+  <nav id="m-ust-menu" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; box-sizing: border-box; background-color: #800080;">
+    <div><a href="anasayfa.html"><img src="logo.png" alt="Logo" style="height: 70px; border-radius: 5px; background: white; padding: 5px;"></a></div>
+    <ul style="display: flex; list-style: none; margin: 0; padding: 0; align-items: center;">
+      <li style="margin: 0 15px;"><a href="anasayfa.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-home"></i> Anasayfa</a></li>
+      <li style="margin: 0 15px;"><a href="kurslar.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-book-open"></i> Kurslar</a></li>
+      <li style="margin: 0 15px;"><a href="kayıt.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user"></i> Giriş / Kayıt</a></li>
+      <li style="margin: 0 15px;"><a href="sepet.html" class="m-sepet-link" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-shopping-cart"></i> Sepetim</a></li>
+      <li id="admin-menusu" style="margin: 0 15px;"><a href="admin.html" style="color: #ffd700; text-decoration: none; font-weight: bold; border-bottom: 2px solid #ffd700;"><i class="fas fa-user-shield"></i> Yönetim Paneli</a></li>
+    </ul>
+  </nav>
+
+  <div class="m-admin-kapsayici">
+    <aside class="m-admin-sol-menu">
+        <h3><i class="fas fa-cogs"></i> Kontrol Merkezi</h3>
+        <ul>
+            <li><a onclick="sekmeAc('kurslar', this)" class="menu-link aktif"><i class="fas fa-video"></i> Kursları Yönet</a></li>
+            <li><a onclick="sekmeAc('uyeler', this)" class="menu-link"><i class="fas fa-users"></i> Üyeler</a></li>
+            <li><a onclick="sekmeAc('mesajlar', this)" class="menu-link"><i class="fas fa-envelope"></i> Gelen Mesajlar <span id="mesaj-sayaci" style="background:red; color:white; padding:2px 6px; border-radius:50%; font-size:12px; margin-left:10px;">2</span></a></li>
+            <li><a href="#" onclick="cikisYap()" style="color: red; margin-top: 30px;"><i class="fas fa-sign-out-alt"></i> Güvenli Çıkış</a></li>
+        </ul>
+    </aside>
+
+    <main class="m-admin-icerik">
+        <div id="kurslar" class="m-sekme-icerik aktif">
+            <h2>Sisteme Kayıtlı Kurslar</h2>
+            <table class="m-admin-tablo">
+                <thead><tr><th>Kurs Adı</th><th>Fiyat</th><th>Durum</th><th>İşlem</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Sıfırdan Web Geliştirme</strong></td><td>1.250 ₺</td><td><span style="color: green;">Yayında</span></td><td><button class="m-btn-sil" onclick="kursSil(this)"><i class="fas fa-trash"></i> Kaldır</button></td></tr>
+                    <tr><td><strong>Python ile Yapay Zeka</strong></td><td>1.800 ₺</td><td><span style="color: green;">Yayında</span></td><td><button class="m-btn-sil" onclick="kursSil(this)"><i class="fas fa-trash"></i> Kaldır</button></td></tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="uyeler" class="m-sekme-icerik">
+            <h2>Kayıtlı Üyeler</h2>
+            <table class="m-admin-tablo">
+                <thead><tr><th>Ad Soyad</th><th>E-posta</th><th>Kayıt Tarihi</th><th>İşlem</th></tr></thead>
+                <tbody id="admin-uye-liste"></tbody>
+            </table>
+        </div>
+
+        <div id="mesajlar" class="m-sekme-icerik">
+            <h2>Gelen Mesajlar</h2>
+            <div class="mesaj-kutusu" style="background: #f9f6fc; border-left: 4px solid #800080; padding: 15px; margin-bottom: 15px;">
+                <strong><i class="fas fa-user"></i> Ayşe Y.</strong><br><p>Python kursuna sıfırdan katılabilir miyim?</p>
+                <button class="m-btn-cevap" onclick="mesajCevapla(this)">Cevapla</button>
+            </div>
+            <div class="mesaj-kutusu" style="background: #f9f6fc; border-left: 4px solid #800080; padding: 15px; margin-bottom: 15px;">
+                <strong><i class="fas fa-user"></i> Mehmet K.</strong><br><p>Kredi kartı ile taksit imkanınız var mıdır?</p>
+                <button class="m-btn-cevap" onclick="mesajCevapla(this)">Cevapla</button>
+            </div>
+        </div>
+    </main>
+  </div>
+
+  <script>
+    // GÜVENLİK KONTROLÜ
+    if(localStorage.getItem("kullaniciRolu") !== "admin") {
+        alert("Erişim Engellendi! Bu sayfayı görüntülemek için yetkiniz yok.");
+        window.location.href = "kayıt.html";
+    }
+
+    function cikisYap() {
+        localStorage.removeItem("kullaniciRolu");
+        alert("Güvenli çıkış yapıldı.");
+        window.location.href = "anasayfa.html";
+    }
+
+    function sekmeAc(sekmeId, tiklananLink) {
+        document.querySelectorAll('.m-sekme-icerik').forEach(i => i.classList.remove('aktif'));
+        document.getElementById(sekmeId).classList.add('aktif');
+        document.querySelectorAll('.menu-link').forEach(l => l.classList.remove('aktif'));
+        tiklananLink.classList.add('aktif');
+    }
+
+    function kursSil(buton) {
+        if(confirm("Bu kursu kaldırmak istediğinize emin misiniz?")) { 
+            let satir = buton.closest('tr');
+            satir.style.background = "#ffcccc";
+            setTimeout(() => { satir.remove(); alert("Kurs kaldırıldı!"); }, 300);
+        }
+    }
+
+    function mesajCevapla(buton) {
+        let cevap = prompt("Yanıtınızı yazın:");
+        if (cevap) {
+            buton.innerHTML = `Cevaplandı`; buton.classList.add('m-btn-pasif'); buton.onclick = null;
+            let sayac = document.getElementById('mesaj-sayaci');
+            if(sayac && parseInt(sayac.innerText) > 0) sayac.innerText = parseInt(sayac.innerText) - 1;
+        }
+    }
+
+    // ÜYELERİ DİNAMİK OLARAK LİSTELEME
+    function uyeleriListele() {
+        let uyeler = JSON.parse(localStorage.getItem('uyeler')) || [];
+        let liste = document.getElementById("admin-uye-liste");
+        liste.innerHTML = "";
+        
+        if(uyeler.length === 0) {
+            liste.innerHTML = "<tr><td colspan='4' style='text-align:center;'>Henüz sisteme kayıtlı üye bulunmamaktadır.</td></tr>";
+            return;
+        }
+
+        // Hafızadaki her üye için tabloya yeni bir satır ekle
+        uyeler.forEach((uye, index) => {
+            liste.innerHTML += `
+                <tr>
+                    <td><strong>${uye.ad}</strong></td>
+                    <td>${uye.mail}</td>
+                    <td>${uye.kayitTarihi}</td>
+                    <td><button class="m-btn-sil" onclick="uyeSil(${index}, this)"><i class="fas fa-ban"></i> Engelle</button></td>
+                </tr>
+            `;
+        });
+    }
+
+    // ÜYEYİ DİNAMİK OLARAK SİLME
+    function uyeSil(index, buton) {
+        if(confirm("Bu üyeyi sistemden kalıcı olarak silmek/engellemek istediğinize emin misiniz?")) {
+            let uyeler = JSON.parse(localStorage.getItem('uyeler')) || [];
+            uyeler.splice(index, 1); // Diziden o üyeyi çıkar
+            localStorage.setItem('uyeler', JSON.stringify(uyeler)); // Güncellenmiş listeyi tekrar kaydet
+            
+            // Kırmızı silinme efekti
+            let satir = buton.closest('tr');
+            satir.style.background = "#ffcccc";
+            setTimeout(() => {
+                uyeleriListele(); // Listeyi yenile
+                alert("Üye başarıyla sistemden kaldırıldı!");
+            }, 300);
+        }
+    }
+    
+    // Admin paneli yüklendiğinde üyeleri listele
+    uyeleriListele();
+  </script>
+</body>
+</html>

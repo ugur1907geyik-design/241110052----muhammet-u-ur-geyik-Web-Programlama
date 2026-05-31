@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anasayfa - Online Kurs Platformu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Video butonu için profesyonel hover efekti */
+    .m-video-btn {
+        display: inline-block; 
+        padding: 15px 30px; 
+        background:#800080; 
+        color:white; 
+        text-decoration:none; 
+        border-radius:5px; 
+        font-weight:bold;
+        transition: background 0.3s;
+    }
+    .m-video-btn:hover { background: #4b004b; }
+  </style>
+</head>
+<body>
+
+  <nav id="m-ust-menu" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; box-sizing: border-box; background-color: #800080;">
+    
+    <div>
+        <a href="anasayfa.html" style="text-decoration: none; display: flex; align-items: center;">
+            <img src="logo.png" alt="BilgiKurs Logo" style="height: 70px; border-radius: 5px; background: white; padding: 5px;"> 
+        </a>
+    </div>
+
+    <ul style="display: flex; list-style: none; margin: 0; padding: 0; align-items: center;">
+      <li style="margin: 0 15px;"><a href="anasayfa.html" style="color: #ffd700; text-decoration: none; font-weight: bold; border-bottom: 2px solid #ffd700;"><i class="fas fa-home"></i> Anasayfa</a></li>
+      <li style="margin: 0 15px;"><a href="kurslar.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-book-open"></i> Kurslar</a></li>
+      <li style="margin: 0 15px;"><a href="kayıt.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user"></i> Giriş / Kayıt</a></li>
+      <li style="margin: 0 15px;"><a href="sepet.html" class="m-sepet-link" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-shopping-cart"></i> Sepetim</a></li>
+      <li id="admin-menusu" style="margin: 0 15px; display: none;"><a href="admin.html" style="color: white; text-decoration: none; font-weight: bold;"><i class="fas fa-user-shield"></i> Yönetim Paneli</a></li>
+    </ul>
+  </nav>
+
+  <header id="m-kapak-alani">
+    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1920&q=80" alt="Kapak Fotoğrafı" id="m-kapak-resmi">
+    <div id="m-karsilama-kutusu">
+      <h1>Geleceğin Yazılımcıları Buraya!</h1>
+      <p>Frontend ve Backend dünyasına profesyonel bir adım atın.</p>
+    </div>
+  </header>
+
+  <section id="m-kategoriler-alani">
+    <h2 class="m-bolum-baslik"><i class="fas fa-star"></i> Popüler Eğitim Kategorilerimiz</h2>
+    <div id="m-kart-kapsayici">
+      <div class="m-kurs-kart">
+       <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=500&q=80" alt="Web Geliştirme">
+        <div class="m-kart-icerik">
+          <h3>Web Geliştirme</h3>
+          <p>HTML, CSS, JavaScript ve modern backend teknolojileriyle sıfırdan tam donanımlı web uygulamaları geliştirmeyi öğrenin.</p>
+        </div>
+      </div>
+      <div class="m-kurs-kart">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=500&q=80" alt="Sistem ve Kodlama">
+        <div class="m-kart-icerik">
+          <h3>Yazılım ve Kodlama</h3>
+          <p>Algoritma mantığını kavrayarak Java, Python gibi güçlü dillerle programlama dünyasına sağlam bir giriş yapın.</p>
+        </div>
+      </div>
+      <div class="m-kurs-kart">
+        <img src="https://images.unsplash.com/photo-1527474305487-b87b222841cc?auto=format&fit=crop&w=500&q=80" alt="Veri Tabanı ve Yapay Zeka">
+        <div class="m-kart-icerik">
+          <h3>Veri & Yapay Zeka</h3>
+          <p>Veritabanı yönetimi sistemlerini uzmanından öğrenin, geleceğin teknolojisi olan yapay zeka algoritmalarında ustalaşın.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="m-iletisim-bilgi">
+    <h3>Bize Ulaşın</h3>
+    <p><i class="fas fa-phone"></i> +90 555 123 45 67</p>
+    <p><i class="fas fa-envelope"></i> iletisim@kurssitesi.com</p>
+  </section>
+
+  <section id="m-medya-alani">
+    <div class="m-medya-kutu" style="text-align:center; padding:20px; border: 2px solid #800080; border-radius:10px; flex:1;">
+      <h2>Sosyal Medya Güvenliği</h2>
+      <p>İnternetteki tuzaklara karşı bilinçlenin:</p>
+      <a href="https://www.youtube.com/watch?v=siverMxDaBo" target="_blank" class="m-video-btn">
+         <i class="fab fa-youtube"></i> Rehber Videoyu İzle
+      </a>
+    </div>
+    <div class="m-medya-kutu" style="flex:1;">
+      <h2>Konumumuz</h2>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3013.902598851457!2d29.15545807641215!3d40.92552862444391!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14aca548b7d7213b%3A0x63359d9c82c23549!2s%C4%B0stanbul%20Gedik%20%C3%9Cniversitesi!5e0!3m2!1str!2str!4v1716982855261!5m2!1str!2str" width="100%" height="250" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <section id="m-iletisim-form-alani">
+    <h2>Bize Mesaj Gönderin</h2>
+    <form id="m-iletisim-formu">
+      <label for="m-isim">Adınız Soyadınız:</label>
+      <input type="text" id="m-isim" required>
+
+      <label for="m-mesaj" style="display:block; font-weight:bold; margin-top:15px; margin-bottom:5px;">Mesajınız:</label>
+      <textarea id="m-mesaj" rows="4" required></textarea>
+
+      <button type="button" id="m-gonder-btn">Mesajı Gönder</button>
+    </form>
+  </section>
+
+  <script>
+    function menuSepetGuncelle() {
+        let sepet = JSON.parse(localStorage.getItem('sepetim')) || [];
+        let sepetLink = document.querySelector('.m-sepet-link');
+        if(sepetLink) {
+            sepetLink.innerHTML = `<i class="fas fa-shopping-cart"></i> Sepetim (${sepet.length})`;
+        }
+    }
+    
+    // GİRİŞ YAPAN KİŞİ ADMİNSE MENÜYÜ GÖSTER
+    function adminLinkiniGoster() {
+        if(localStorage.getItem("kullaniciRolu") === "admin") {
+            document.getElementById("admin-menusu").style.display = "block";
+        }
+    }
+
+    menuSepetGuncelle();
+    adminLinkiniGoster();
+  </script>
+
+</body>
+</html>
